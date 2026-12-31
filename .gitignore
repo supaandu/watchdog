@@ -1,0 +1,11 @@
+# Secrets and machine-local settings
+.env
+.claude/settings.local.json
+# Environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.hypothesis/
+# Local data (the app's database and logs live in %LOCALAPPDATA%\Watchdog, but just in case)
+*.db
+*.log
