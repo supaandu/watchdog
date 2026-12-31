@@ -11,8 +11,8 @@ It also works as a phone connector on the PC: a History of conversations, replyi
 messages, group replies and your contacts. This reduces the friction between checking messages and getting back to your work, 
 cutting out the temptation of using other apps. 
 
-You'll be able to keep your connection without compromising your concentration. 
-
+**You'll be able to keep your connection without compromising your concentration. 
+**
 No app is installed on the iPhone. Watchdog connects as a Bluetooth accessory, the same way a car
 kit or smartwatch does. Your data stays on your PC.
 
