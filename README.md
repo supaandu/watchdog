@@ -1,14 +1,17 @@
 # Watchdog
 
-An AI interruption filter for your iPhone, running on a Windows 11 PC.
+An AI interruption filter for your iPhone messages, on your Windows PC.
 
-Put the phone away and start a focus session. Watchdog reads the iPhone's notifications and texts
+Put the phone away and let Watchdog look over it for you. This app reads the iPhone's notifications and texts
 over Bluetooth, holds everything that can wait, and lets through only what matters: calls, people you
 choose, urgent words, and messages Claude judges important. After the session you review what was
 held, and your answers teach it what matters to you.
 
 It also works as a phone connector on the PC: a History of conversations, replying to texts, new
-messages, group replies and your contacts.
+messages, group replies and your contacts. This reduces the friction between checking messages and getting back to your work, 
+cutting out the temptation of using other apps. 
+
+You'll be able to keep your connection without compromising your concentration. 
 
 No app is installed on the iPhone. Watchdog connects as a Bluetooth accessory, the same way a car
 kit or smartwatch does. Your data stays on your PC.
