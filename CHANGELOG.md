@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.13.1 — 2027-01-01
+- The full check runs on 8 workers, about twice as fast on a busy PC.
+
 ## 0.13 — 2027-01-01
 - Developer checks: GitHub Actions installs from `requirements.txt` alone and runs lint plus the full
   tests on every push; an optional pre-commit hook runs the same check locally.

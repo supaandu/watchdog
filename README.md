@@ -148,7 +148,7 @@ you reply to a group, you confirm who is in it.
 ```powershell
 cd app
 .venv\Scripts\python -m pytest -q     # quick test run (~25 s)
-sh check.sh                           # lint + every property test at full count (~40 s)
+sh check.sh                           # lint + every property test at full count (~30 s to 2 min)
 .venv\Scripts\python eval_judge.py    # AI accuracy check on invented messages (uses the API)
 ```
 
