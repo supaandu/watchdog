@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks a commit unless app/check.sh passes. Enabled per clone with:
+#   git config core.hooksPath .githooks
+exec sh "$(git rev-parse --show-toplevel)/app/check.sh"

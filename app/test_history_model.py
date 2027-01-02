@@ -18,6 +18,7 @@ def test_preview_is_one_short_line():
 
 from hypothesis import given, settings  # noqa: E402
 from hypothesis import strategies as st  # noqa: E402
+from prop_budget import examples
 
 from coverage_store import Gap  # noqa: E402
 from history_model import gap_text, with_gaps  # noqa: E402
@@ -46,7 +47,7 @@ def test_a_gap_overlapping_the_first_message_is_kept():
 
 
 @given(st.lists(st.integers(0, 500), max_size=12), st.lists(st.tuples(st.integers(-100, 600), st.integers(2, 90)), max_size=6))
-@settings(max_examples=1500, deadline=None)  # timing varies under load; correctness is what is checked
+@settings(max_examples=examples(1500), deadline=None)  # timing varies under load; correctness is what is checked
 def test_with_gaps_keeps_every_message_in_order_and_sorts_everything(times, raw_gaps):
     times = sorted(times)
     names = [f"m{i}" for i in range(len(times))]

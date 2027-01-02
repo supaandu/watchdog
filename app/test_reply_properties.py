@@ -7,6 +7,7 @@ from datetime import datetime, timedelta
 
 from hypothesis import given, settings
 from hypothesis import strategies as st
+from prop_budget import examples
 
 from contacts import ContactBook, same_number
 from grouping import SenderGroup
@@ -51,13 +52,13 @@ def oracle(raw: list[tuple[str, str, int]], second: int) -> str | None:
 
 
 @given(entries, seconds)
-@settings(max_examples=2000, deadline=None)  # timing varies under load; correctness is what is checked
+@settings(max_examples=examples(2000), deadline=None)  # timing varies under load; correctness is what is checked
 def test_directory_agrees_with_brute_force(raw, second):
     assert directory_of(raw).address_for(at(second).isoformat()) == oracle(raw, second)
 
 
 @given(entries, entries, seconds)
-@settings(max_examples=500, deadline=None)  # timing varies under load; correctness is what is checked
+@settings(max_examples=examples(500), deadline=None)  # timing varies under load; correctness is what is checked
 def test_merge_order_does_not_matter(first, second_batch, second):
     a = directory_of(first).merged([(n, x, at(s).strftime("%Y%m%dT%H%M%S")) for n, x, s in second_batch])
     b = directory_of(second_batch).merged([(n, x, at(s).strftime("%Y%m%dT%H%M%S")) for n, x, s in first])
@@ -79,7 +80,7 @@ def build(items, sam_contacts, sent_number):
 
 
 @given(items_strategy, contacts_strategy, entries, st.one_of(st.none(), st.sampled_from(DIGITS)))
-@settings(max_examples=3000, deadline=None)  # timing varies under load; correctness is what is checked
+@settings(max_examples=examples(3000), deadline=None)  # timing varies under load; correctness is what is checked
 def test_reply_never_contradicts_the_evidence(items, sam_contacts, raw, sent_number):
     group, book = build(items, sam_contacts, sent_number)
     directory = directory_of(raw)
@@ -103,7 +104,7 @@ def test_reply_never_contradicts_the_evidence(items, sam_contacts, raw, sent_num
 
 
 @given(items_strategy, contacts_strategy, entries)
-@settings(max_examples=1000, deadline=None)  # timing varies under load; correctness is what is checked
+@settings(max_examples=examples(1000), deadline=None)  # timing varies under load; correctness is what is checked
 def test_calls_and_other_apps_never_supply_a_number(items, sam_contacts, raw):
     no_texts = [(app, s) for app, s in items if app != "com.apple.MobileSMS"]
     group, book = build(no_texts, sam_contacts, None)

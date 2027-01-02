@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13 — 2027-01-01
+- Developer checks: GitHub Actions installs from `requirements.txt` alone and runs lint plus the full
+  tests on every push; an optional pre-commit hook runs the same check locally.
+- The test suite runs about 3x faster; `FOCUSAGENT_DEEP=1` keeps the full property-test counts.
+- A test now fails if an imported package is missing from `requirements.txt`.
+
 ## 0.12 — 2026-12-30
 - Group-chat texts no longer also show in each sender's private thread when the two copies differ
   only in spacing, are attachments, or the sender has duplicate contact cards.

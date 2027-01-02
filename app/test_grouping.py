@@ -149,6 +149,7 @@ def test_group_counts_people_by_who_spoke():
 
 from hypothesis import given, settings  # noqa: E402
 from hypothesis import strategies as st  # noqa: E402
+from prop_budget import examples
 
 messages = st.lists(st.tuples(st.sampled_from(["Sam", "Alex", "Jo replied to you", "Dinner crew"]),
                               st.sampled_from(["", "", "Dinner crew", "Gym", "To you, Jo & Kim", "To you & Sam"]),
@@ -158,7 +159,7 @@ messages = st.lists(st.tuples(st.sampled_from(["Sam", "Alex", "Jo replied to you
 
 
 @given(messages)
-@settings(max_examples=1500, deadline=None)  # timing varies under load; correctness is what is checked
+@settings(max_examples=examples(1500), deadline=None)  # timing varies under load; correctness is what is checked
 def test_every_person_message_lands_in_exactly_one_right_thread(raw):
     items = [stored(i, title=t, subtitle=c, app=a, received_at=f"2026-12-23T16:{m:02d}:00")
              for i, (t, c, a, m) in enumerate(raw)]
@@ -174,7 +175,7 @@ def test_every_person_message_lands_in_exactly_one_right_thread(raw):
             assert all(i.notification.app == "com.apple.MobileSMS" for i in g.items)
         else:
             assert texts_chat <= {""}
-            speakers = {line_text(i, g) for i in g.items}
+            assert all(isinstance(line_text(i, g), str) for i in g.items)  # every line renders
             assert len({i.notification.title.replace(" replied to you", "") if i.notification.app == "com.apple.MobileSMS"
                         else i.notification.title for i in g.items}) == 1
     times = [g.last_activity for g in people]

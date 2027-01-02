@@ -35,6 +35,21 @@ def qt_app():
     return QApplication.instance() or QApplication([])
 
 
+class Waiter:
+    """Runs the event loop until `count` signals arrived, unless they already did.
+
+    A signal can fire inside the call that triggers it (a helper that fails to start),
+    before the loop runs; QEventLoop.quit() is lost then, and exec() would sit until the
+    timeout."""
+
+    def __init__(self, got: list, count: int, loop: QEventLoop):
+        self.got, self.count, self.loop = got, count, loop
+
+    def exec(self) -> None:
+        if len(self.got) < self.count:
+            self.loop.exec()
+
+
 def wait_for(signal, count=1, timeout_ms=15000):
     got, loop = [], QEventLoop()
 
@@ -44,7 +59,7 @@ def wait_for(signal, count=1, timeout_ms=15000):
             loop.quit()
     signal.connect(collect)
     QTimer.singleShot(timeout_ms, loop.quit)
-    return got, loop
+    return got, Waiter(got, count, loop)
 
 
 def test_contacts_arrive_as_a_book(jobs):

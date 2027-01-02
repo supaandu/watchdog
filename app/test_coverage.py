@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
+from prop_budget import examples
 
 from coverage_store import HEARTBEAT, CoverageStore, CoverageTracker, Gap, gaps_between
 from store import Store
@@ -81,7 +82,7 @@ periods_strategy = st.lists(st.tuples(st.integers(0, 600), st.integers(0, 60)), 
 
 
 @given(periods_strategy, st.integers(0, 700))
-@settings(max_examples=1500, deadline=None)  # timing varies under load; correctness is what is checked
+@settings(max_examples=examples(1500), deadline=None)  # timing varies under load; correctness is what is checked
 def test_gaps_are_exactly_the_uncovered_stretches(periods, now_minute):
     now = at(now_minute)
     if periods and periods[-1][1] > now:
@@ -163,7 +164,7 @@ def test_clock_moved_back_starts_a_new_period_without_breaking(cover):
 
 
 @given(st.lists(st.tuples(st.integers(1, 40), st.booleans(), st.sampled_from([5, 5, 5, 300, 3600])), min_size=1, max_size=25))
-@settings(max_examples=500, deadline=None)
+@settings(max_examples=examples(500), deadline=None)
 def test_no_pause_or_down_time_is_ever_recorded_as_receiving(steps):
     """steps: (ticks, receiving, pause after them in seconds)."""
     with Store(":memory:") as store:

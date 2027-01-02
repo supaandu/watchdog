@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 
 import pytest
 from hypothesis import HealthCheck, given, settings, strategies as st
+from prop_budget import examples
 
 from decisions import AI_ERROR, AI_NO, AI_PENDING, AI_YES, DecisionStore
 from judge import JudgeError, JudgeInput, Judgement
@@ -276,7 +277,7 @@ def _make(store, kind, at):
     }[kind]()
 
 
-@settings(max_examples=200, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
+@settings(max_examples=examples(200), deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
 @given(st.lists(st.tuples(KINDS, st.integers(-120, 3600)), max_size=12),
        st.sampled_from(["live", "shadow", "off"]), st.lists(st.booleans(), min_size=1, max_size=12),
        st.booleans())

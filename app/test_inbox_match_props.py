@@ -4,6 +4,7 @@ from dataclasses import replace
 from datetime import datetime, timedelta
 
 from hypothesis import given, settings, strategies as st
+from prop_budget import examples
 
 from address import same_address
 from group_chat import is_trigger
@@ -95,7 +96,7 @@ def alone(n, row, rows):
                    and within(o.received, n.notification.posted_at, 15) for o in rows)
 
 
-@settings(max_examples=SUITE_EXAMPLES, deadline=None)
+@settings(max_examples=examples(SUITE_EXAMPLES), deadline=None)
 @given(rows_st, notes_st, st.dictionaries(st.integers(1, 8), st.sampled_from(NUMBERS), max_size=3))
 def test_every_hidden_text_has_exact_evidence(raw_rows, raw_notes, saved):
     rows, notes = build(raw_rows, raw_notes)
@@ -113,7 +114,7 @@ def test_every_hidden_text_has_exact_evidence(raw_rows, raw_notes, saved):
         assert one_second or by_words
 
 
-@settings(max_examples=SUITE_EXAMPLES, deadline=None)
+@settings(max_examples=examples(SUITE_EXAMPLES), deadline=None)
 @given(rows_st, notes_st, st.dictionaries(st.integers(1, 8), st.sampled_from(NUMBERS), max_size=3))
 def test_anything_shown_that_the_old_rule_hid_differs_from_every_nearby_notification(raw_rows, raw_notes, saved):
     rows, notes = build(raw_rows, raw_notes)
@@ -126,7 +127,7 @@ def test_anything_shown_that_the_old_rule_hid_differs_from_every_nearby_notifica
                 assert n.id not in saved and own_copy_elsewhere(n, row, rows)
 
 
-@settings(max_examples=SUITE_EXAMPLES, deadline=None)
+@settings(max_examples=examples(SUITE_EXAMPLES), deadline=None)
 @given(rows_st, notes_st, st.randoms(use_true_random=False))
 def test_input_order_never_changes_what_shows(raw_rows, raw_notes, rnd: random.Random):
     rows, notes = build(raw_rows, raw_notes)
@@ -136,7 +137,7 @@ def test_input_order_never_changes_what_shows(raw_rows, raw_notes, rnd: random.R
     assert {r.handle for r in inbox_only(rows, notes, {}, CONTACT.get)} == expected
 
 
-@settings(max_examples=SUITE_EXAMPLES, deadline=None)
+@settings(max_examples=examples(SUITE_EXAMPLES), deadline=None)
 @given(rows_st, notes_st)
 def test_hides_by_wording_never_outnumber_same_words_notifications(raw_rows, raw_notes):
     rows, notes = build(raw_rows, raw_notes)

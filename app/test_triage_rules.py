@@ -1,4 +1,5 @@
 from hypothesis import given, settings, strategies as st
+from prop_budget import examples
 
 from records import Notification
 from triage_rules import AlwaysList, RuleHit, may_ask_ai, rule_hit
@@ -123,7 +124,7 @@ NAMES = st.sampled_from(["Mom", "Sam", "Robin Vale", "Dad", "", "Mom replied to 
 TEXTS = st.text(max_size=40) | st.sampled_from(["urgent", "call me", "hi", "hospital", "ok"])
 
 
-@settings(max_examples=1500, deadline=None)
+@settings(max_examples=examples(1500), deadline=None)
 @given(APPS, NAMES, NAMES, TEXTS, st.lists(NAMES, max_size=3), st.lists(NAMES, max_size=3))
 def test_adding_people_never_removes_an_interruption(app, title, subtitle, text, some, more):
     item = note(app=app, title=title, subtitle=subtitle, message=text)
@@ -133,7 +134,7 @@ def test_adding_people_never_removes_an_interruption(app, title, subtitle, text,
         assert after is not None
 
 
-@settings(max_examples=1500, deadline=None)
+@settings(max_examples=examples(1500), deadline=None)
 @given(APPS, NAMES, NAMES, TEXTS, st.lists(NAMES, max_size=3))
 def test_rule_hits_and_ai_eligibility_never_overlap(app, title, subtitle, text, people):
     """The AI is only asked about messages no rule already lets through... except for people/words,

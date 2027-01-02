@@ -1,0 +1,31 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    # Bluetooth and WinRT packages only install on Windows.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install from requirements.txt alone, as a new user would
+        shell: bash
+        run: |
+          python -m venv app/.venv
+          app/.venv/Scripts/python.exe -m pip install -r app/requirements.txt
+      - name: Both programs import
+        shell: bash
+        working-directory: app
+        run: .venv/Scripts/python.exe -c "import service, focus_app"
+        env:
+          QT_QPA_PLATFORM: offscreen
+      - name: Lint and full tests
+        shell: bash
+        run: sh app/check.sh
+        env:
+          QT_QPA_PLATFORM: offscreen

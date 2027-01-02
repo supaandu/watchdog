@@ -147,9 +147,14 @@ you reply to a group, you confirm who is in it.
 
 ```powershell
 cd app
-.venv\Scripts\python -m pytest -q     # the test suite
+.venv\Scripts\python -m pytest -q     # quick test run (~25 s)
+sh check.sh                           # lint + every property test at full count (~40 s)
 .venv\Scripts\python eval_judge.py    # AI accuracy check on invented messages (uses the API)
 ```
+
+`check.sh` runs before each commit once you enable the hook with
+`git config core.hooksPath .githooks`, and on every push through GitHub Actions, which also
+installs from `requirements.txt` alone to catch a missing package.
 
 ## License
 

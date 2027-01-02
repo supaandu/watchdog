@@ -2,6 +2,7 @@ from datetime import datetime, timedelta
 
 from hypothesis import given, settings
 from hypothesis import strategies as st
+from prop_budget import examples
 
 from inbox_schedule import (AFTER_CONNECT, AFTER_TEXT, BACKOFF, MIN_SPACING, RETRIES, SAFETY_EVERY,
                             InboxSchedule)
@@ -97,7 +98,7 @@ events = st.lists(st.tuples(st.integers(0, 7200), st.sampled_from(["text", "conn
 
 
 @given(events, st.lists(st.sampled_from(["ok", "ok", "ok", "unpaired", "fail"]), min_size=1, max_size=30))
-@settings(max_examples=800, deadline=None)
+@settings(max_examples=examples(800), deadline=None)
 def test_reads_are_spaced_and_rare_whatever_happens(raw_events, outcomes):
     plan, reads, results = InboxSchedule(), [], iter(outcomes * 100)
     by_second = {}
@@ -132,7 +133,7 @@ def test_reads_are_spaced_and_rare_whatever_happens(raw_events, outcomes):
 
 
 @given(st.integers(0, 3000))
-@settings(max_examples=300, deadline=None)
+@settings(max_examples=examples(300), deadline=None)
 def test_a_text_is_read_soon_when_the_phone_answers(text_at):
     plan = InboxSchedule()
     plan.connected(s(0))

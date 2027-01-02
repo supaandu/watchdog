@@ -98,11 +98,12 @@ def test_only_name_for_number_needs_every_card_with_that_name_to_have_the_number
 
 def test_the_number_index_finds_exactly_what_comparing_every_contact_finds():
     from hypothesis import given, settings, strategies as st
+    from prop_budget import examples
     from contacts import same_number
     numbers = st.sampled_from(["+1 415 555 0100", "4155550100", "14155550100", "555 0100", "5550100", "+44 20 7946 0958",
                                "2079460958", "a@b.com", "", "911", "+1 (415) 555-0199", "0014155550100"])
 
-    @settings(max_examples=300, deadline=None)
+    @settings(max_examples=examples(300), deadline=None)
     @given(st.lists(st.tuples(st.sampled_from(["Al", "Bo", "al"]), st.lists(numbers, max_size=3)), max_size=6), numbers)
     def check(cards, query):
         book = ContactBook([Contact(n, tuple(nums)) for n, nums in cards])
